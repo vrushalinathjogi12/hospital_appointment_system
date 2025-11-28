@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Patient Registration</h2>
+<form method="POST">
+    <div class="mb-3"><label>Name</label><input type="text" name="name" class="form-control" required></div>
+    <div class="mb-3"><label>Age</label><input type="number" name="age" class="form-control" required></div>
+
+    <div class="mb-3">
+    <label>Department</label>
+    <select name="department" class="form-select" required>
+        <option value="General Medicine">General Medicine</option>
+        <option value="Pediatrics">Pediatrics</option>
+        <option value="Dermatology">Dermatology</option>
+        <option value="Cardiology">Cardiology</option>
+        <option value="Orthopedics">Orthopedics</option>
+        <option value="Neurology">Neurology</option>
+        <option value="ENT">ENT</option>
+        <option value="Ophthalmology">Ophthalmology</option>
+        <option value="Gynecology">Gynecology</option>
+        <option value="Psychiatry">Psychiatry</option>
+        <option value="Dentistry">Dentistry</option>
+        <option value="Pulmonology">Pulmonology</option>
+        <option value="Gastroenterology">Gastroenterology</option>
+        <option value="Urology">Urology</option>
+        <option value="Oncology">Oncology</option>
+    </select>
+</div>
+
+
+    <div class="mb-3"><label>Doctor</label>
+        <select name="doctor" class="form-select" required>{% for doctor in doctors %}<option value="{{ doctor }}">{{ doctor }}</option>{% endfor %}</select>
+    </div>
+    <div class="form-check mb-3">
+        <input class="form-check-input" type="checkbox" name="emergency">
+        <label class="form-check-label">Emergency Patient</label>
+    </div>
+    <button type="submit" class="btn btn-success">Register</button>
+</form>
+{% endblock %}

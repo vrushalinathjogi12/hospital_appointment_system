@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>{{ doctor }} Queue</h2>
+<table class="table table-striped">
+<thead>
+<tr><th>Token</th><th>Name</th><th>Age</th><th>Department</th><th>Estimated Time</th><th>Status</th><th>Action</th></tr>
+</thead>
+<tbody>
+{% for p in queue_list %}
+<tr>
+<td>{{ p.token }}</td>
+<td>{{ p.name }}</td>
+<td>{{ p.age }}</td>
+<td>{{ p.department }}</td>
+<td>{{ p.estimated_time }}</td>
+<td>{{ p.status }}{% if p.emergency %} <span class="badge bg-danger">Emergency</span>{% endif %}</td>
+<td><a href="{{ url_for('main.consulted', token=p.token) }}" class="btn btn-sm btn-success">Consulted</a></td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% endblock %}

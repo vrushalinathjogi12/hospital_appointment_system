@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Doctor Queues & Department Workload</h2>
+<div class="row">
+    {% for doctor in doctors %}
+    <div class="col-md-3 mb-3">
+        <div class="card text-center">
+            <div class="card-header">{{ doctor }}</div>
+            <div class="card-body">
+                <a href="{{ url_for('main.queue', doctor=doctor) }}" class="btn btn-primary">View Queue</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+<h3>Department Workload</h3>
+<table class="table table-bordered">
+    <thead>
+        <tr><th>Department</th><th>Pending Patients</th></tr>
+    </thead>
+    <tbody>
+        {% for dept, count in workload.items() %}
+        <tr><td>{{ dept }}</td><td>{{ count }}</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
